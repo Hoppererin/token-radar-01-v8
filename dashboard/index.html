@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar v8 — pre-token protocols, ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark">◉</span> TOKEN RADAR <span class="ver">v8</span></div>
+  <p class="sub" id="subtitle">Pre-token protocols, ranked by implied value from their TVL.</p>
+  <p class="meta" id="meta"></p>
+</header>
+
+<section class="warn" id="uncertainty"></section>
+
+<section class="controls">
+  <label class="search"><span>Search</span><input id="q" type="search" placeholder="name or slug" autocomplete="off"></label>
+  <label><span>Verdict</span><select id="verdict"><option value="">All verdicts</option><option>FARM</option><option>WATCH</option><option>SKIP</option></select></label>
+  <label><span>Category</span><select id="category"><option value="">All categories</option></select></label>
+  <label><span>Chain</span><select id="chain"><option value="">All chains</option></select></label>
+  <label class="topn"><span>Show</span><select id="topn"><option value="20">Top 20</option><option value="50">Top 50</option><option value="200">All 200</option></select></label>
+  <span class="count" id="count"></span>
+</section>
+
+<main>
+  <table class="board" id="board">
+    <thead><tr><th>#</th><th>Protocol</th><th>Category</th><th>Chains</th><th>TVL</th><th>7d</th><th>Implied value</th><th>Peer</th><th>Verdict</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="hint">Click a row for its peer odds, model detail and costed farm steps.</p>
+
+  <section class="detail" id="detail" hidden>
+    <button class="close" id="detail-close" type="button">Close ×</button>
+    <h2 id="d-name"></h2>
+    <p class="d-meta" id="d-meta"></p>
+    <div class="d-grid">
+      <div class="d-card"><h3>Implied value</h3><p class="big" id="d-implied"></p><p id="d-range"></p><p class="fine" id="d-model"></p></div>
+      <div class="d-card"><h3>Peer odds</h3><p class="big" id="d-peer"></p><p id="d-peer-text"></p><p class="fine" id="d-peer-spread"></p></div>
+      <div class="d-card"><h3>Verdict</h3><p class="big" id="d-verdict"></p><p id="d-cost"></p><p class="fine" id="d-conf"></p></div>
+    </div>
+    <h3>Farm steps</h3>
+    <ol class="steps" id="d-steps"></ol>
+  </section>
+
+  <section class="panel" id="validation">
+    <h2>Validation — what this model earns, held out</h2>
+    <p class="fine">Metric: median absolute log error of ln market cap. Lower is better. Every number below is fitted at runtime from this snapshot's own 128 token-bearing protocols — not copied from a research note.</p>
+    <div class="v-grid" id="v-cards"></div>
+    <p class="fine" id="v-tail"></p>
+  </section>
+
+  <section class="panel" id="integrity">
+    <h2>Integrity — what the data covers, and what is missing</h2>
+    <div class="i-grid" id="i-stats"></div>
+    <ul class="handling" id="i-handling"></ul>
+  </section>
+
+  <section class="panel" id="live">
+    <h2>Live tokens — the market's own answer, for comparison</h2>
+    <p class="fine">These already trade, so the board shows the market's value, not a model's. They are not ranked here; they are the comparison set the peers are drawn from.</p>
+    <table class="board live"><thead><tr><th>Protocol</th><th>Category</th><th>Chains</th><th>TVL</th><th>Market cap</th><th>7d</th></tr></thead><tbody id="live-rows"></tbody></table>
+  </section>
+</main>
+
+<footer><p id="foot"></p></footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
